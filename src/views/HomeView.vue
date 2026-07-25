@@ -15,7 +15,6 @@ import XpSection from '@/components/home/XpSection.vue'
 import ProjectsSection from '@/components/home/ProjectsSection.vue'
 import AboutSectionVue from '@/components/home/AboutSection.vue'
 import JobsSection from '@/components/home/JobsSection.vue'
-import ContactSection from '@/components/home/ContactSection.vue'
 
 
 export default {
@@ -26,7 +25,6 @@ export default {
     AboutSectionVue,
     ProjectsSection,
     XpSection,
-    ContactSection,
     JobsSection
   },
   setup() {

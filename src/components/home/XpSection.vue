@@ -9,63 +9,77 @@
         Experiência Profissional
         <span class="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-[#00FFFF] to-[#39FF14]"></span>
       </h3>
-      
-      <div class="relative">
-        <!-- Vertical Timeline Line (Always visible, responsive) -->
-        <div class="absolute left-4 md:left-1/2 h-full w-0.5 bg-gradient-to-b from-[#00FFFF] via-[#39FF14] to-[#0A0A0A]/20 transform -translate-x-1/2"></div>
-        
-        <div class="space-y-12">
-          <div 
-            v-for="(experience, index) in experiences" 
-            :key="experience.company" 
-            class="relative flex flex-col md:flex-row items-start group"
-            :class="index % 2 === 0 ? 'md:flex-row-reverse' : ''"
+
+      <div class="max-w-3xl mx-auto relative">
+        <!-- Vertical Timeline Line -->
+        <div class="absolute left-6 top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#00FFFF] via-[#39FF14]/40 to-transparent"></div>
+
+        <div class="space-y-10">
+          <div
+            v-for="(experience, index) in experiences"
+            :key="experience.company"
+            class="relative pl-20 group"
             data-aos="fade-up"
+            :data-aos-delay="index * 60"
           >
-            <!-- Timeline Dot (Responsive and pulsing for active position) -->
-            <div 
-              class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full z-10 transform -translate-x-1/2 mt-6 transition-all duration-300"
-              :class="[
-                experience.period.includes('Atualmente') 
-                  ? 'border-2 border-[#39FF14] bg-[#39FF14]/20 shadow-[0_0_12px_rgba(57,255,20,0.8)]' 
-                  : 'border-2 border-[#00FFFF] bg-[#0A0A0A] group-hover:border-[#39FF14] group-hover:bg-[#39FF14]/10 shadow-[0_0_8px_rgba(0,255,255,0.4)]'
-              ]"
+            <!-- Icon Marker -->
+            <div
+              class="absolute left-0 top-0 w-12 h-12 rounded-xl flex items-center justify-center border-2 z-10 transition-all duration-300"
+              :class="isCurrent(experience)
+                ? 'border-[#39FF14] bg-[#39FF14]/10 shadow-[0_0_16px_rgba(57,255,20,0.5)]'
+                : 'border-[#00FFFF]/30 bg-[#0A0A0A] group-hover:border-[#39FF14]/60'"
             >
-              <!-- Active Glow Pulse for current position -->
-              <span v-if="experience.period.includes('Atualmente')" class="absolute -inset-1 bg-[#39FF14]/40 rounded-full animate-ping -z-10"></span>
+              <span v-if="isCurrent(experience)" class="absolute -inset-1 bg-[#39FF14]/30 rounded-xl animate-ping -z-10"></span>
+              <Briefcase class="w-5 h-5" :class="isCurrent(experience) ? 'text-[#39FF14]' : 'text-[#00FFFF]'" />
             </div>
 
-            <!-- Content Card (Text alignment is strictly LEFT for high readability) -->
-            <div class="w-full md:w-1/2 pl-12 md:pl-0 text-left" :class="index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'">
-              <div class="bg-[#2C2C2C]/30 backdrop-blur-md p-6 rounded-xl border border-[#333] hover:border-[#00FFFF]/30 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,255,0.06)] group-hover:-translate-y-1">
-                
-                <div class="flex flex-col mb-4 items-start text-left">
-                  <h4 class="text-2xl font-bold text-[#39FF14] mb-1">{{ experience.company }}</h4>
-                  <p class="text-lg text-white font-medium">{{ experience.position }}</p>
-                  <span class="inline-block px-3 py-1 mt-2 text-xs font-semibold text-[#00FFFF] border border-[#00FFFF]/30 bg-[#00FFFF]/10 rounded-full">
+            <!-- Content Card -->
+            <div class="bg-[#2C2C2C]/30 backdrop-blur-md p-6 rounded-xl border border-[#333] hover:border-[#00FFFF]/30 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,255,0.06)]">
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                <div class="text-left">
+                  <h4 class="text-xl font-bold text-white">{{ experience.company }}</h4>
+                  <p class="text-[#39FF14] font-medium">{{ experience.position }}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span
+                    v-if="isCurrent(experience)"
+                    class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#39FF14] border border-[#39FF14]/40 bg-[#39FF14]/10 rounded-full"
+                  >
+                    Atual
+                  </span>
+                  <span class="px-3 py-1 text-xs font-semibold text-[#00FFFF] border border-[#00FFFF]/30 bg-[#00FFFF]/10 rounded-full whitespace-nowrap">
                     {{ experience.period }}
                   </span>
                 </div>
+              </div>
 
-                <p class="mb-4 text-gray-300 leading-relaxed text-sm">
-                  <ul class="space-y-2">
-                    <li v-for="(task, tIndex) in experience.tasks" :key="tIndex" class="flex items-start text-left">
-                      <span class="text-[#00FFFF] mr-2 mt-1 shrink-0">▹</span>
-                      <span>{{ task }}</span>
-                    </li>
-                  </ul>
-                </p>
+              <ul class="space-y-2 mb-2">
+                <li
+                  v-for="(task, tIndex) in visibleTasks(experience, index)"
+                  :key="tIndex"
+                  class="flex items-start text-left text-sm text-gray-300 leading-relaxed"
+                >
+                  <span class="text-[#00FFFF] mr-2 mt-1 shrink-0">▹</span>
+                  <span>{{ task }}</span>
+                </li>
+              </ul>
 
-                <!-- Tech Stack Badges (Clean alignment) -->
-                <div class="flex flex-wrap gap-2 mt-4 justify-start">
-                  <span 
-                    v-for="tech in experience.techStack" 
-                    :key="tech"
-                    class="px-2 py-1 text-xs font-mono text-[#00FFFF] border border-[#00FFFF]/20 rounded bg-[#00FFFF]/5 hover:bg-[#00FFFF]/15 transition-colors"
-                  >
-                    {{ tech }}
-                  </span>
-                </div>
+              <button
+                v-if="experience.tasks.length > 3"
+                @click="toggle(index)"
+                class="text-xs font-bold uppercase tracking-widest text-[#39FF14] hover:text-[#00FFFF] border-b border-[#39FF14] hover:border-[#00FFFF] pb-0.5 transition-all mb-4"
+              >
+                {{ expanded[index] ? 'Ver menos' : `+${experience.tasks.length - 3} atividades` }}
+              </button>
+
+              <div v-if="experience.techStack.length" class="flex flex-wrap gap-2 mt-4">
+                <span
+                  v-for="tech in experience.techStack"
+                  :key="tech"
+                  class="px-2 py-1 text-xs font-mono text-[#00FFFF] border border-[#00FFFF]/20 rounded bg-[#00FFFF]/5 hover:bg-[#00FFFF]/15 transition-colors"
+                >
+                  {{ tech }}
+                </span>
               </div>
             </div>
           </div>
@@ -76,66 +90,92 @@
 </template>
 
 <script>
+import { ref } from 'vue'
+import { Briefcase } from 'lucide-vue-next'
+
 export default {
   name: 'XpSection',
+  components: { Briefcase },
   setup() {
     const experiences = [
       {
-        company: 'K.education',
-        position: 'Desenvolvedor PHP',
-        period: 'Jan 2024 - Atualmente',
+        company: 'Gover',
+        position: 'Desenvolvedor Full Stack',
+        period: 'Jun 2026 - Atualmente',
         tasks: [
-          'Desenvolvimento e manutenção do backend em Laravel para plataforma de gestão acadêmica (CMS).',
-          'Criação de APIs RESTful integradas a aplicações web e mobile.',
-          'Implementação de dashboards administrativos com dados em tempo real.',
-          'Criação de sistema de conversação para registro de aulas, presenças e avaliações.',
-          'Desenvolvimento de módulo de RH voltado à organização de processos e informações internas.',
-          'Atuação contínua com foco em performance, estabilidade e usabilidade do sistema.'
+          'Atuação dentro do Porto de Santos em projetos administrativos.',
+          'Desenvolvimento backend em PHP/Laravel e frontend em Vue.js.',
         ],
-        techStack: ['PHP', 'Laravel', 'API REST', 'CMS', 'Real-time']
+        techStack: ['PHP', 'Laravel', 'Vue.js', 'Oracle', 'PostgreSQL']
       },
       {
-        company: 'Cartão Pagcorp',
+        company: 'K.education',
+        position: 'Desenvolvedor PHP',
+        period: 'Jan 2024 - Jun 2026',
+        tasks: [
+          'Atuação no desenvolvimento e evolução de uma plataforma educacional de ensino de idiomas com alto volume de acessos.',
+          'Desenvolvimento e manutenção de APIs REST consumidas por aplicações web e mobile.',
+          'Evolução de módulos de gestão acadêmica, cobrindo fluxos de alunos, turmas, notas, presenças e avaliações.',
+          'Criação de dashboards administrativos para apoio à tomada de decisão.',
+          'Desenvolvimento de módulo de RH para organização de processos internos.',
+          'Participação ativa na migração de plataforma de CRM (RD Station).',
+          'Implementação do sistema de aulas ao vivo por videoconferência, utilizando Jitsi Meet com autenticação JWT, controle de presença em tempo real, prevenção de acesso simultâneo duplicado e encerramento automático de salas — solução implantada com infraestrutura dedicada na AWS.'
+        ],
+        techStack: ['PHP', 'Laravel', 'API REST', 'Jitsi Meet', 'JWT', 'AWS', 'SOLID']
+      },
+      {
+        company: 'PagCorp',
         position: 'Desenvolvedor PHP',
         period: 'Jul 2022 - Jan 2024',
         tasks: [
-          'Atuação no desenvolvimento e sustentação da plataforma “Acesso do Gestor”, sistema corporativo de controle de despesas.',
-          'Desenvolvimento de funcionalidades em Laravel (PHP) utilizando SQL Server como banco de dados.',
-          'Implementação de sistema de ativação contactless com filtros e ações em lote.',
-          'Integração com APIs de faturas e extratos, permitindo visualização em tempo real.',
-          'Otimização de performance no processamento de extratos e comprovantes (server-side + Redis).',
-          'Migração de sistemas legados de Scriptcase para Laravel.'
+          'Desenvolvimento e sustentação da plataforma de gestão financeira "Acesso do Gestor", com foco em performance, manutenção e evolução da aplicação.',
+          'Migração de funcionalidades legadas para Laravel.',
+          'Desenvolvimento de módulos financeiros (extratos, faturas e comprovantes).',
+          'Otimizações de performance utilizando Redis.',
+          'Correção de bugs e evolução contínua da plataforma.',
+          'Trabalho colaborativo em equipe utilizando boas práticas de desenvolvimento.'
         ],
-        techStack: ['PHP', 'Laravel', 'SQL Server', 'Redis', 'API Integration']
+        techStack: ['PHP', 'Laravel', 'SQL Server', 'Redis', 'SOLID']
       },
       {
         company: 'Corretora N&G',
-        position: 'Analista de suporte de sistemas',
+        position: 'Analista de suporte de TI Pleno',
         period: 'Mai 2019 - Jun 2022',
         tasks: [
-          'Desenvolvimento da Área do Cliente e de sistemas de atendimento (Laravel/MySQL).',
-          'Manutenção e evolução do sistema de vendas de seguros (MetLife) em PHP OO.',
-          'Desenvolvimento e melhorias contínuas na intranet corporativa (WordPress).',
-          'Integração com o chatbot TakeBlip para atendimento automatizado.',
-          'Correções e melhorias em sistemas legados em PHP.'
+          'Atuação no suporte e sustentação de sistemas do setor de seguros, contribuindo também com o desenvolvimento de funcionalidades backend em PHP/Laravel.',
+          'Suporte técnico e análise de sistemas em produção.',
+          'Desenvolvimento e manutenção de funcionalidades backend em PHP/Laravel.',
+          'Implementação de melhorias e correção de falhas em aplicações.'
         ],
-        techStack: ['PHP', 'Laravel', 'MySQL', 'Bootstrap', 'JavaScript', 'WordPress', 'Git']
+        techStack: ['PHP', 'Laravel', 'SOLID']
       },
       {
-        company: 'TOC Terminais de Carga',
-        position: 'Técnico de suporte em TI',
+        company: 'TOC Terminais de Operação de Cargas Ltda',
+        position: 'Técnico de TI',
         period: 'Out 2016 - Mai 2019',
         tasks: [
-          'Suporte ao parque tecnológico e aos usuários internos.',
-          'Administração de servidores físicos e virtuais.',
-          'Gestão de backups.',
-          'Ambientes Windows Server, Active Directory e VMs.'
+          'Atuação na infraestrutura de TI e suporte técnico, garantindo a disponibilidade dos sistemas e o funcionamento do ambiente tecnológico da empresa.',
+          'Atendimento de Service Desk e suporte aos usuários.',
+          'Administração de servidores Windows e Active Directory.',
+          'Gerenciamento de backups e manutenção da infraestrutura.'
         ],
-        techStack: ['Windows Server', 'Linux', 'Active Directory', 'Virtualization']
+        techStack: []
       }
     ]
+
+    const expanded = ref(experiences.map(() => false))
+
+    const isCurrent = (experience) => experience.period.includes('Atualmente')
+    const toggle = (index) => { expanded.value[index] = !expanded.value[index] }
+    const visibleTasks = (experience, index) =>
+      expanded.value[index] ? experience.tasks : experience.tasks.slice(0, 3)
+
     return {
-      experiences
+      experiences,
+      expanded,
+      isCurrent,
+      toggle,
+      visibleTasks
     }
   }
 }
