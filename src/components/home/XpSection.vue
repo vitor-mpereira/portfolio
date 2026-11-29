@@ -1,112 +1,63 @@
 <template>
-  <section ref="experience" id="experience" class="py-20 bg-[#0A0A0A] relative overflow-hidden">
-    <!-- Background element for visual interest -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-[#00FFFF] opacity-5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-    <div class="absolute bottom-0 left-0 w-64 h-64 bg-[#39FF14] opacity-5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
-
-    <div class="container mx-auto px-4 relative z-10">
-      <h3 class="text-3xl md:text-4xl font-bold mb-16 text-[#00FFFF] text-center uppercase tracking-widest relative inline-block left-1/2 -translate-x-1/2">
-        Experiência Profissional
-        <span class="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-[#00FFFF] to-[#39FF14]"></span>
-      </h3>
-
-      <div class="max-w-3xl mx-auto relative">
-        <!-- Vertical Timeline Line -->
-        <div class="absolute left-6 top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#00FFFF] via-[#39FF14]/40 to-transparent"></div>
-
-        <div class="space-y-10">
-          <div
-            v-for="(experience, index) in experiences"
-            :key="experience.company"
-            class="relative pl-20 group"
-            data-aos="fade-up"
-            :data-aos-delay="index * 60"
-          >
-            <!-- Icon Marker -->
-            <div
-              class="absolute left-0 top-0 w-12 h-12 rounded-xl flex items-center justify-center border-2 z-10 transition-all duration-300"
-              :class="isCurrent(experience)
-                ? 'border-[#39FF14] bg-[#39FF14]/10 shadow-[0_0_16px_rgba(57,255,20,0.5)]'
-                : 'border-[#00FFFF]/30 bg-[#0A0A0A] group-hover:border-[#39FF14]/60'"
-            >
-              <span v-if="isCurrent(experience)" class="absolute -inset-1 bg-[#39FF14]/30 rounded-xl animate-ping -z-10"></span>
-              <Briefcase class="w-5 h-5" :class="isCurrent(experience) ? 'text-[#39FF14]' : 'text-[#00FFFF]'" />
+  <section id="experience" tabindex="-1" class="section-space border-t border-[var(--border)]" aria-labelledby="experience-title">
+    <div class="page-width">
+      <h2 id="experience-title" class="section-title">Experiência profissional</h2>
+      <ol class="timeline">
+        <li v-for="(experience, index) in experiences" :key="experience.company" class="timeline-entry relative min-w-0" :class="{ 'timeline-current': experience.current }">
+          <div class="mb-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-6">
+            <div>
+              <h3 class="mb-1" :class="{ 'current-role': experience.current }">{{ experience.position }}</h3>
+              <p class="accent font-medium">{{ experience.company }}</p>
             </div>
-
-            <!-- Content Card -->
-            <div class="bg-[#2C2C2C]/30 backdrop-blur-md p-6 rounded-xl border border-[#333] hover:border-[#00FFFF]/30 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,255,255,0.06)]">
-              <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-                <div class="text-left">
-                  <h4 class="text-xl font-bold text-white">{{ experience.company }}</h4>
-                  <p class="text-[#39FF14] font-medium">{{ experience.position }}</p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span
-                    v-if="isCurrent(experience)"
-                    class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#39FF14] border border-[#39FF14]/40 bg-[#39FF14]/10 rounded-full"
-                  >
-                    Atual
-                  </span>
-                  <span class="px-3 py-1 text-xs font-semibold text-[#00FFFF] border border-[#00FFFF]/30 bg-[#00FFFF]/10 rounded-full whitespace-nowrap">
-                    {{ experience.period }}
-                  </span>
-                </div>
-              </div>
-
-              <ul class="space-y-2 mb-2">
-                <li
-                  v-for="(task, tIndex) in visibleTasks(experience, index)"
-                  :key="tIndex"
-                  class="flex items-start text-left text-sm text-gray-300 leading-relaxed"
-                >
-                  <span class="text-[#00FFFF] mr-2 mt-1 shrink-0">▹</span>
-                  <span>{{ task }}</span>
-                </li>
-              </ul>
-
-              <button
-                v-if="experience.tasks.length > 3"
-                @click="toggle(index)"
-                class="text-xs font-bold uppercase tracking-widest text-[#39FF14] hover:text-[#00FFFF] border-b border-[#39FF14] hover:border-[#00FFFF] pb-0.5 transition-all mb-4"
-              >
-                {{ expanded[index] ? 'Ver menos' : `+${experience.tasks.length - 3} atividades` }}
-              </button>
-
-              <div v-if="experience.techStack.length" class="flex flex-wrap gap-2 mt-4">
-                <span
-                  v-for="tech in experience.techStack"
-                  :key="tech"
-                  class="px-2 py-1 text-xs font-mono text-[#00FFFF] border border-[#00FFFF]/20 rounded bg-[#00FFFF]/5 hover:bg-[#00FFFF]/15 transition-colors"
-                >
-                  {{ tech }}
-                </span>
-              </div>
-            </div>
+            <p class="text-sm sm:text-right" :class="experience.current ? 'accent font-semibold' : 'quiet'">{{ experience.period }}</p>
           </div>
-        </div>
-      </div>
+          <p v-if="experience.description" class="quiet mb-4 max-w-[70ch]">
+            {{ experience.description }}
+          </p>
+          <ul :id="'experience-tasks-' + index" class="ml-5 max-w-[70ch] list-disc space-y-2 text-base leading-relaxed">
+            <li v-for="(task, taskIndex) in visibleTasks(experience, index)" :key="taskIndex">{{ task }}</li>
+          </ul>
+          <button
+            v-if="experience.tasks.length > 3"
+            type="button"
+            class="text-link mt-2 min-h-11 text-sm font-semibold"
+            :aria-expanded="expanded[index]"
+            :aria-controls="'experience-tasks-' + index"
+            @click="toggle(index)"
+          >
+            {{ expanded[index] ? 'Ver menos' : 'Ver mais ' + (experience.tasks.length - 3) + ' atividades' }}
+          </button>
+          <p v-if="experience.techStack.length" class="quiet mt-4 max-w-[70ch] text-sm leading-relaxed">
+            {{ experience.techStack.join(' · ') }}
+          </p>
+        </li>
+      </ol>
     </div>
   </section>
 </template>
 
 <script>
 import { ref } from 'vue'
-import { Briefcase } from 'lucide-vue-next'
 
 export default {
   name: 'XpSection',
-  components: { Briefcase },
   setup() {
     const experiences = [
       {
         company: 'Gover',
+        current: true,
         position: 'Desenvolvedor Full Stack',
         period: 'Jun 2026 - Atualmente',
+        description: 'Atuação no desenvolvimento e evolução de sistemas corporativos no contexto da Autoridade Portuária de Santos.',
         tasks: [
-          'Atuação dentro do Porto de Santos em projetos administrativos.',
-          'Desenvolvimento backend em PHP/Laravel e frontend em Vue.js.',
+          'Desenvolvimento de aplicações e APIs REST utilizando PHP, Laravel e Vue.js.',
+          'Aplicação de Clean Architecture, SOLID e padrões de projeto.',
+          'Desenvolvimento de integrações entre sistemas corporativos.',
+          'Evolução e modernização de sistemas legados.',
+          'Implementação de testes automatizados, análise estática de código e práticas de segurança.',
+          'Melhoria de ambientes containerizados e processos de CI/CD.',
         ],
-        techStack: ['PHP', 'Laravel', 'Vue.js', 'Oracle', 'PostgreSQL']
+        techStack: ['PHP', 'Laravel', 'Vue.js', 'PostgreSQL', 'Oracle', 'Docker', 'PHPUnit', 'PHPStan', 'GitLab CI/CD']
       },
       {
         company: 'K.education',
@@ -165,7 +116,6 @@ export default {
 
     const expanded = ref(experiences.map(() => false))
 
-    const isCurrent = (experience) => experience.period.includes('Atualmente')
     const toggle = (index) => { expanded.value[index] = !expanded.value[index] }
     const visibleTasks = (experience, index) =>
       expanded.value[index] ? experience.tasks : experience.tasks.slice(0, 3)
@@ -173,7 +123,6 @@ export default {
     return {
       experiences,
       expanded,
-      isCurrent,
       toggle,
       visibleTasks
     }
@@ -182,5 +131,22 @@ export default {
 </script>
 
 <style scoped>
-/* Optional: Add custom scrollbar for the timeline container if needed */
+.timeline { border-left: 1px solid var(--border); padding-left: clamp(16px, 3vw, 32px); }
+.timeline-entry { padding-block: 24px; }
+.timeline-entry:first-child { padding-top: 0; }
+.timeline-entry:last-child { padding-bottom: 0; }
+.timeline-entry + .timeline-entry { border-top: 1px solid var(--border); }
+.timeline-entry::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: calc(-1 * clamp(16px, 3vw, 32px) - 4.5px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.timeline-entry:first-child::before { top: .5rem; }
+.timeline-current::before { background: var(--accent); }
+.current-role { font-size: clamp(1.25rem, 2.1vw, 1.5rem); }
 </style>

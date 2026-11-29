@@ -1,9 +1,9 @@
 <template>
   <DefaultLayout>
     <HeroSection />
+    <AboutSection />
     <ProjectsSection :projects="projects" />
     <XpSection />
-    <AboutSectionVue />
     <JobsSection :jobs="jobs" />
   </DefaultLayout>
 </template>
@@ -13,7 +13,7 @@ import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import HeroSection from '@/components/home/HeroSection.vue'
 import XpSection from '@/components/home/XpSection.vue'
 import ProjectsSection from '@/components/home/ProjectsSection.vue'
-import AboutSectionVue from '@/components/home/AboutSection.vue'
+import AboutSection from '@/components/home/AboutSection.vue'
 import JobsSection from '@/components/home/JobsSection.vue'
 
 
@@ -22,7 +22,7 @@ export default {
   components: {
     DefaultLayout,
     HeroSection,
-    AboutSectionVue,
+    AboutSection,
     ProjectsSection,
     XpSection,
     JobsSection
@@ -32,52 +32,61 @@ export default {
       {
         id: 7,
         title: 'MetaVaga - Gerenciador de Estudos',
-        description: 'Plataforma gamificada inteligente para concurseiros organizarem seus ciclos de estudo e edital. Desenvolvido com Laravel 12, Tailwind CSS v4 e Alpine.js, conta com métricas de desempenho em questões, conquistas, histórico de progresso e modo escuro nativo.',
-        image: '/metavaga.png',
+        description: 'Plataforma gamificada para organizar ciclos de estudo e acompanhar o edital de concursos, com conquistas e modo escuro nativo.',
+        highlight: 'Métricas por questão e histórico de progresso.',
+        stack: 'Laravel 12 · Tailwind CSS v4 · Alpine.js',
+        image: import.meta.env.BASE_URL + 'metavaga.png',
         demo: 'https://concurso-tracker.vitormariano.dev.br/',
         github: 'https://github.com/VitorMariano-hub/concurso-tracker'
       },
       {
         id: 1,
         title: 'Task Manager Web',
-        description: 'Aplicação de gerenciamento de tarefas em estilo Kanban, com frontend em Vue.js e backend Laravel. Permite criar, mover e excluir tarefas entre colunas com drag & drop.',
-        image: 'https://i.postimg.cc/9XqJXKZR/Capturar.png',
+        description: 'Aplicação para criar, organizar e excluir tarefas em um quadro por etapas, com interface Vue.js integrada ao backend Laravel.',
+        highlight: 'Quadro Kanban com movimentação de tarefas por arrastar e soltar.',
+        stack: 'Vue.js · Laravel',
+        image: import.meta.env.BASE_URL + 'project-screenshots/task-manager-web.png',
         demo: 'https://task-manager-web.vitormariano.dev.br/login',
-        github: 'https://github.com/VitorMariano-hub/task-manager-web',
-        credentials: 'Usuário teste: user.teste@gmail.com | Senha@123'
+        github: 'https://github.com/vitor-mpereira/task-manager-web',
       },
       {
         id: 2,
         title: 'Sistema de Enquetes',
-        description: 'Aplicação web desenvolvida com Laravel. Administradores autenticados podem criar e excluir enquetes, enquanto o público tem acesso a elas e pode votar apenas uma vez por enquete, com verificação feita por IP.',
-        image: 'https://i.imgur.com/vMwCala.png',
+        description: 'Aplicação Laravel em que administradores criam e excluem enquetes, e o público participa das votações.',
+        highlight: 'Administração autenticada e limite de voto por IP.',
+        stack: 'Laravel',
+        image: import.meta.env.BASE_URL + 'project-screenshots/sistema-de-enquetes.png',
         demo: 'https://polls.vitormariano.dev.br/',
-        github: 'https://github.com/VitorMariano-hub/polls-system-web',
-        credentials: 'Usuário teste: admin@teste.com | Senha@123'
+        github: 'https://github.com/vitor-mpereira/polls-system-web',
       },
       {
         id: 3,
         title: 'Task Manager Api',
-        description: 'A Task Manager API é uma API RESTful desenvolvida com Laravel e protegida por Laravel Sanctum para autenticação de usuários. Ela serve como backend para a aplicação de gerenciamento de tarefas Task Manager Web.',
-        image: 'https://i.imgur.com/LY4XcNS.png',
+        description: 'API REST em Laravel que fornece o backend para a aplicação Task Manager Web.',
+        highlight: 'Autenticação com Laravel Sanctum para o quadro Kanban.',
+        stack: 'PHP · Laravel · Sanctum',
+        image: import.meta.env.BASE_URL + 'project-screenshots/task-manager-api.png',
         demo: 'https://task-manager.vitormariano.dev.br/api/documentation',
-        github: 'https://github.com/VitorMariano-hub/task-manager',
-        credentials: 'Usuário teste: user.teste@gmail.com | Senha@123'
+        github: 'https://github.com/vitor-mpereira/task-manager',
       },
       {
         id: 5,
         title: 'Serviço de OCR e Extração de Dados de Comprovantes com IA.',
-        description: 'Este é um projeto de estudo, desenvolvido com Laravel, que permite processar comprovantes bancários enviados em imagens ou PDFs, extraindo dados estruturados através de OCR e interpretação de texto com inteligência artificial.',
-        image: 'https://i.imgur.com/v0YeSiH.png',
-        github: 'https://github.com/VitorMariano-hub/ia-receipt'
+        description: 'Projeto de estudo em Laravel que usa OCR e interpretação de texto com IA para processar comprovantes bancários.',
+        highlight: 'Extração estruturada de dados a partir de imagens e PDFs.',
+        stack: 'Laravel · OCR',
+        image: import.meta.env.BASE_URL + 'project-screenshots/ocr-comprovantes.png',
+        github: 'https://github.com/vitor-mpereira/ia-receipt'
       },
       {
         id: 6,
         title: 'Wildbeast',
-        description: 'O projeto "Wildbeast" é um site com uma única página, focado na apresentação de um conceito visual impactante e responsivo.',
-        image: 'https://i.imgur.com/JMJ01en.png',
+        description: 'Site criado para apresentar o conceito visual Wildbeast.',
+        highlight: 'Layout responsivo em uma página.',
+        stack: 'HTML · CSS',
+        image: import.meta.env.BASE_URL + 'project-screenshots/wildbeast.png',
         demo: 'https://vitormariano-hub.github.io/Wildbeast',
-        github: 'https://github.com/VitorMariano-hub/Wildbeast'
+        github: 'https://github.com/vitor-mpereira/Wildbeast'
       },
     ]
 
@@ -87,14 +96,14 @@ export default {
         title: 'Loja Virtual - Vanilla Store',
         description: 'Configuração e personalização completa da loja virtual na plataforma Nuvemshop, incluindo registro de domínio, integração com sistemas de pagamento e frete, ajustes de design, otimizações de SEO e performance, além de melhorias na experiência do usuário. Suporte nas configurações da loja para uma operação eficiente e segura.',
         link: 'https://www.storevanilla.com.br/',
-        image: 'https://i.imgur.com/SS5O1QA.png',
+        image: import.meta.env.BASE_URL + 'project-screenshots/vanilla-store.png',
       },
       {
         id: 2,
         title: 'Site Institucional - WM Express',
         description: 'Projeto completo realizado de ponta a ponta: desenvolvimento do site responsivo, registro de domínio, configuração de hospedagem, deploy, SEO on-page, integração com Google Meu Negócio e suporte inicial em campanhas Google Ads. Foco total em performance, usabilidade e presença digital.',
         link: 'https://wmexpress.com.br/',
-        image: 'https://i.imgur.com/8IyoXUB.png',
+        image: import.meta.env.BASE_URL + 'project-screenshots/wm-express.png',
       }
     ];
 

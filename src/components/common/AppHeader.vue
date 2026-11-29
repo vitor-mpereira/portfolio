@@ -1,98 +1,120 @@
 <template>
-  <nav class="fixed w-full backdrop-blur-md bg-[#0A0A0A]/80 border-b border-[#2C2C2C] z-50">
-    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-      <!-- Logo -->
-      <a href="#" @click.prevent="handleScrollTo('#hero')">
-        <h1 class="text-[#39FF14] text-xl font-bold">Vitor Mariano</h1>
+  <header class="site-header">
+    <div class="page-width header-row">
+      <a href="#hero" class="inline-flex min-h-11 items-center gap-2 font-bold hover:text-[var(--accent)] focus-visible:text-[var(--accent)]" @click="menuOpen = false">
+        <img :src="mark" width="36" height="36" alt="" />
+        <span>Vitor Mariano</span>
       </a>
-
-      <!-- Menu Desktop -->
-      <div class="hidden md:flex gap-8">
-        <a
-          v-for="item in menuItems"
-          :key="item.href"
-          href="#"
-          @click.prevent="handleScrollTo(item.href)"
-          class="text-white hover:text-[#39FF14] relative transition-colors"
-        >
-          <span class="after:block after:absolute after:w-0 after:h-[2px] after:bg-[#39FF14] after:bottom-0 after:left-0 after:transition-all after:duration-300 hover:after:w-full">
-            {{ item.text }}
-          </span>
-        </a>
-      </div>
-
-      <!-- Ícone hamburger -->
-      <button @click="isMenuOpen = true" class="md:hidden text-white focus:outline-none text-2xl">
-        ☰
-      </button>
-    </div>
-
-    <!-- Menu Mobile (Drawer) -->
-    <transition name="fade">
-      <div
-        v-if="isMenuOpen"
-        class="fixed top-20 left-0 w-full h-full bg-black bg-opacity-80 z-40 flex items-center justify-center"
+      <button
+        ref="menuButton"
+        type="button"
+        class="button md:hidden"
+        aria-controls="main-navigation"
+        :aria-expanded="menuOpen"
+        @click="menuOpen = !menuOpen"
+        @keydown.esc="closeMenu"
       >
-        <div class="bg-[#0A0A0A] rounded-lg p-8 space-y-6 w-11/12 max-w-sm text-center">
-          <!-- Botão fechar -->
-          <button @click="isMenuOpen = false" class="absolute top-6 right-6 text-white text-4xl z-50">
-            &times;
-          </button>
-
-          <div class="flex flex-col gap-6">
-            <a
-              v-for="item in menuItems"
-              :key="item.href"
-              href="#"
-              @click.prevent="handleScrollAndClose(item.href)"
-              class="text-white text-lg hover:text-[#39FF14] transition-colors"
-            >
-              {{ item.text }}
-            </a>
-          </div>
-        </div>
-      </div>
-    </transition>
-  </nav>
+        Menu <component :is="menuOpen ? X : Menu" :size="18" aria-hidden="true" />
+      </button>
+      <nav
+        id="main-navigation"
+        aria-label="Navegação principal"
+        class="navigation md:flex"
+        :class="menuOpen ? 'flex' : 'hidden'"
+        @keydown.esc="closeMenu"
+      >
+        <a
+          v-for="item in links"
+          :key="item.href"
+          :href="item.href"
+          :aria-current="activeHref === item.href ? 'location' : undefined"
+          @click="navigate(item.href)"
+        >
+          {{ item.label }}
+        </a>
+      </nav>
+    </div>
+  </header>
 </template>
 
-<script>
-export default {
-  props: {
-    refsToScroll: Object,
-  },
-  data() {
-    return {
-      isMenuOpen: false,
-      menuItems: [
-        { text: 'Sobre', href: '#about' },
-        { text: 'Projetos', href: '#projects' },
-        { text: 'Experiências', href: '#experience' },
-        { text: 'Freelas', href: '#jobs' },
-      ]
-    };
-  },
-  methods: {
-    handleScrollTo(href) {
-      console.log(href)
-      if (href && href.startsWith('#')) {
-        const id = href.substring(1);
-        this.$emit('scroll-to', id);
-      }
-    },
-    handleScrollAndClose(href) {
-      this.handleScrollTo(href);
-      this.isMenuOpen = false;
-    }
+<script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
+import { Menu, X } from 'lucide-vue-next'
+import mark from '@/assets/vm-mark.svg'
+
+const menuOpen = ref(false)
+const menuButton = ref(null)
+const activeHref = ref(null)
+const links = [
+  { label: 'Sobre', href: '#about' },
+  { label: 'Projetos', href: '#projects' },
+  { label: 'Experiência', href: '#experience' },
+  { label: 'Contato', href: '#contact' }
+]
+
+let sections = []
+let header
+
+function updateActiveSection() {
+  const boundary = (header?.offsetHeight ?? 64) + 24
+  const visible = sections.find(({ element }) => element.getBoundingClientRect().top <= boundary)
+  const atPageEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight
+  activeHref.value = atPageEnd ? '#contact' : visible?.href ?? null
+}
+
+onMounted(() => {
+  header = menuButton.value?.closest('header')
+  sections = links.map(({ href }) => ({ href, element: document.querySelector(href) })).filter(({ element }) => element).reverse()
+  updateActiveSection()
+  window.addEventListener('scroll', updateActiveSection, { passive: true })
+  window.addEventListener('resize', updateActiveSection)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateActiveSection)
+  window.removeEventListener('resize', updateActiveSection)
+})
+
+function navigate(href) {
+  menuOpen.value = false
+  document.querySelector(href)?.focus({ preventScroll: true })
+}
+
+function closeMenu() {
+  if (menuOpen.value) {
+    menuOpen.value = false
+    menuButton.value?.focus()
   }
-};
+}
 </script>
 
 <style scoped>
-.fade-enter-active, .fade-leave-active {
-  transition: opacity 0.3s ease;
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
 }
-.fade-enter-from, .fade-leave-to {
-  opacity: 0;
+.header-row { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.navigation { gap: 24px; align-items: center; color: var(--muted); }
+.navigation a { display: flex; min-height: 44px; align-items: center; text-underline-offset: 6px; }
+.navigation a:is(:hover, :focus-visible),
+.navigation a[aria-current] { color: var(--accent); }
+.navigation a[aria-current] { text-decoration: underline; }
+
+@media (max-width: 767px) {
+  .navigation {
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .navigation a { padding: 10px 12px; }
 }
 </style>
