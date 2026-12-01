@@ -37,6 +37,7 @@ export default {
         stack: 'Laravel 12 · Tailwind CSS v4 · Alpine.js',
         image: import.meta.env.BASE_URL + 'metavaga.png',
         demo: 'https://concurso-tracker.vitormariano.dev.br/login',
+        demoAccess: { name: 'Tester', email: 'tester@metavaga.example', password: 'tester@teste123' },
         github: 'https://github.com/VitorMariano-hub/concurso-tracker'
       },
       {
