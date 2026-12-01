@@ -2,9 +2,9 @@
   <DefaultLayout>
     <HeroSection />
     <AboutSection />
-    <ProjectsSection :projects="projects" />
+    <ProjectsSection :projects="projects" :show-client-projects="showClientProjects" />
     <XpSection />
-    <JobsSection :jobs="jobs" />
+    <JobsSection v-if="showClientProjects" :jobs="jobs" />
   </DefaultLayout>
 </template>
 
@@ -94,7 +94,8 @@ export default {
 
     return {
       projects,
-      jobs
+      jobs,
+      showClientProjects: import.meta.env.VITE_SHOW_CLIENT_PROJECTS === 'true'
     }
   }
 }

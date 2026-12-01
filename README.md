@@ -27,3 +27,9 @@ npm run dev
 ```sh
 npm run build
 ```
+
+## Projetos para clientes
+
+A seção fica oculta por padrão. Para exibi-la junto com o atalho em Projetos,
+defina `VITE_SHOW_CLIENT_PROJECTS=true` no `.env.local` para desenvolvimento ou nas
+variáveis do ambiente de hospedagem e gere um novo build.

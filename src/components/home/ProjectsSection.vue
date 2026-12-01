@@ -3,7 +3,7 @@
     <div class="page-width">
       <div class="section-title flex flex-wrap items-baseline justify-between gap-3">
         <h2 id="projects-title">Projetos</h2>
-        <a href="#jobs" class="text-link action-link">Projetos para clientes</a>
+        <a v-if="showClientProjects" href="#jobs" class="text-link action-link">Projetos para clientes</a>
       </div>
       <div id="project-list" class="grid gap-5 sm:grid-cols-2">
         <article v-for="project in visibleProjects" :key="project.id" class="panel project-card min-w-0" :class="{ 'project-featured': project.id === featuredProjectId }">
@@ -48,7 +48,10 @@
 import { computed, ref } from 'vue'
 import { ExternalLink, Github } from 'lucide-vue-next'
 
-const props = defineProps({ projects: { type: Array, required: true } })
+const props = defineProps({
+  projects: { type: Array, required: true },
+  showClientProjects: Boolean
+})
 const featuredProjectId = 7
 const initialCount = 3
 const expanded = ref(false)
