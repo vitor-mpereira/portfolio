@@ -53,8 +53,8 @@ export default {
       {
         id: 2,
         title: 'Sistema de Enquetes',
-        description: 'Aplicação Laravel em que administradores criam e excluem enquetes, e o público participa das votações.',
-        highlight: 'Administração autenticada e limite de voto por IP.',
+        description: 'Sistema de votação pública com resultados por opção e painel administrativo para publicar e moderar enquetes.',
+        highlight: 'Votação sem cadastro, com confirmação do voto e resultados em porcentagem.',
         stack: 'Laravel',
         image: import.meta.env.BASE_URL + 'project-screenshots/sistema-de-enquetes.png',
         demo: 'https://polls.vitormariano.dev.br/',
