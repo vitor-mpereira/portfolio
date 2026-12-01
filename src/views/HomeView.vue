@@ -36,7 +36,7 @@ export default {
         highlight: 'Métricas por questão e histórico de progresso.',
         stack: 'Laravel 12 · Tailwind CSS v4 · Alpine.js',
         image: import.meta.env.BASE_URL + 'metavaga.png',
-        demo: 'https://concurso-tracker.vitormariano.dev.br/demo',
+        demo: 'https://concurso-tracker.vitormariano.dev.br/login',
         github: 'https://github.com/VitorMariano-hub/concurso-tracker'
       },
       {
