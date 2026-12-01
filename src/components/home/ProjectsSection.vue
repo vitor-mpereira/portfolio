@@ -15,6 +15,14 @@
             <p class="quiet mb-4 max-w-[65ch]">{{ project.description }}</p>
             <p v-if="project.highlight" class="mb-3 border-l-2 border-[var(--accent)] pl-3 text-sm font-medium">{{ project.highlight }}</p>
             <p class="quiet mb-4 text-sm">{{ project.stack }}</p>
+            <details v-if="project.demoAccess" class="mb-4 border-l-2 border-[var(--border)] pl-3 text-sm">
+              <summary class="cursor-pointer font-medium">Acesso à conta de teste</summary>
+              <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                <dt>Usuário</dt><dd>{{ project.demoAccess.name }}</dd>
+                <dt>E-mail</dt><dd><code class="break-all">{{ project.demoAccess.email }}</code></dd>
+                <dt>Senha</dt><dd><code>{{ project.demoAccess.password }}</code></dd>
+              </dl>
+            </details>
             <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--border)] pt-4">
               <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener noreferrer" class="text-link action-link" :aria-label="'Acessar ' + project.title">
                 Acessar <ExternalLink :size="16" aria-hidden="true" />

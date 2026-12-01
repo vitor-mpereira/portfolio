@@ -43,10 +43,11 @@ export default {
         id: 1,
         title: 'Task Manager Web',
         description: 'Aplicação para criar, organizar e excluir tarefas em um quadro por etapas, com interface Vue.js integrada ao backend Laravel.',
-        highlight: 'Quadro Kanban com movimentação de tarefas por arrastar e soltar.',
+        highlight: 'Dashboard diário, quadro Kanban e relatórios por período.',
         stack: 'Vue.js · Laravel',
         image: import.meta.env.BASE_URL + 'project-screenshots/task-manager-web.png',
-        demo: 'https://task-manager-web.vitormariano.dev.br/login',
+        demo: 'https://kanban.vitormariano.dev.br/',
+        demoAccess: { name: 'Tester', email: 'tester@teste.com', password: 'password@' },
         github: 'https://github.com/vitor-mpereira/task-manager-web',
       },
       {
@@ -66,7 +67,7 @@ export default {
         highlight: 'Autenticação com Laravel Sanctum para o quadro Kanban.',
         stack: 'PHP · Laravel · Sanctum',
         image: import.meta.env.BASE_URL + 'project-screenshots/task-manager-api.png',
-        demo: 'https://task-manager.vitormariano.dev.br/api/documentation',
+        demo: 'https://kanban.vitormariano.dev.br/api/documentation',
         github: 'https://github.com/vitor-mpereira/task-manager',
       },
       {
