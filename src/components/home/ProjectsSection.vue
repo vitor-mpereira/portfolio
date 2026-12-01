@@ -27,8 +27,11 @@
               <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener noreferrer" class="text-link action-link" :aria-label="'Acessar ' + project.title">
                 Acessar <ExternalLink :size="16" aria-hidden="true" />
               </a>
-              <a v-if="project.github" :href="project.github" target="_blank" rel="noopener noreferrer" class="text-link action-link" :aria-label="'GitHub de ' + project.title">
-                GitHub <Github :size="16" aria-hidden="true" />
+              <a v-if="project.github" :href="project.github" target="_blank" rel="noopener noreferrer" class="text-link action-link" :aria-label="(project.githubLabel || 'GitHub') + ' de ' + project.title">
+                {{ project.githubLabel || 'GitHub' }} <Github :size="16" aria-hidden="true" />
+              </a>
+              <a v-if="project.backendGithub" :href="project.backendGithub" target="_blank" rel="noopener noreferrer" class="text-link action-link" :aria-label="'API de ' + project.title">
+                API <Github :size="16" aria-hidden="true" />
               </a>
             </div>
           </div>
